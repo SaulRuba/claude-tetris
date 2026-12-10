@@ -70,6 +70,10 @@ jobs:
                - Aplica los cambios con `gh issue edit ${{ github.event.issue.number }} --add-label ... --remove-label ...`.
             5. Publica el diagnóstico en UN solo comentario, en español:
                - El comentario debe empezar con el marcador HTML `<!-- claude-issue-triage -->`.
+               - Todo el contenido del comentario debe estar en formato Markdown que GitHub
+                 (GitHub Flavored Markdown) renderice correctamente: encabezados con `#`, listas con
+                 `-`, **negritas**, `código en línea` y bloques de código con triple acento grave
+                 (indicando el lenguaje, p. ej. ```js). No uses HTML salvo el marcador inicial.
                - Busca si ya existe un comentario con ese marcador:
                  `gh api repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments --jq '.[] | select(.body | contains("<!-- claude-issue-triage -->")) | .id'`
                - Si existe, actualízalo con
